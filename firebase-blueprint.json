@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "A patient's medical appointment booking",
+      "type": "object",
+      "properties": {
+        "bookingNumber": {
+          "type": "string",
+          "description": "Auto-generated booking number (e.g., MB-2025-0001)"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Patient's full name"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Patient's phone number"
+        },
+        "age": {
+          "type": "number",
+          "description": "Patient's age"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female"],
+          "description": "Patient's gender"
+        },
+        "specialty": {
+          "type": "string",
+          "description": "Requested medical specialty"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Requested date of the appointment"
+        },
+        "time": {
+          "type": "string",
+          "description": "Requested time of the appointment"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes from the patient"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "completed", "cancelled"],
+          "description": "Current status of the booking"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the booking was created"
+        }
+      },
+      "required": ["bookingNumber", "fullName", "phone", "age", "gender", "specialty", "date", "time", "status", "createdAt"]
+    },
+    "Specialty": {
+      "title": "Specialty",
+      "description": "A medical specialty offered by the clinic",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the specialty"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the specialty"
+        },
+        "availableDays": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Days of the week available (0-6, where 0 is Sunday)"
+        },
+        "availableTimes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Available time slots (e.g., '09:00', '09:30')"
+        },
+        "maxPerSlot": {
+          "type": "number",
+          "description": "Maximum number of bookings allowed per time slot"
+        }
+      },
+      "required": ["name", "description", "availableDays", "availableTimes", "maxPerSlot"]
+    },
+    "ClinicSettings": {
+      "title": "Clinic Settings",
+      "description": "General settings for the clinic",
+      "type": "object",
+      "properties": {
+        "clinicName": {
+          "type": "string",
+          "description": "Name of the clinic"
+        },
+        "address": {
+          "type": "string",
+          "description": "Physical address of the clinic"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number"
+        },
+        "workingHours": {
+          "type": "string",
+          "description": "General working hours"
+        }
+      },
+      "required": ["clinicName", "address", "phone", "workingHours"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": {
+        "$ref": "#/entities/Booking"
+      },
+      "description": "Stores all patient bookings"
+    },
+    "/specialties/{specialtyId}": {
+      "schema": {
+        "$ref": "#/entities/Specialty"
+      },
+      "description": "Stores all available medical specialties"
+    },
+    "/settings/clinic": {
+      "schema": {
+        "$ref": "#/entities/ClinicSettings"
+      },
+      "description": "Stores clinic general settings"
+    }
+  }
+}

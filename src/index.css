@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #F36F3A;
+  --color-secondary: #27ae60;
+  --color-danger: #c0392b;
+  --color-background: #f4f6f7;
+  --color-text: #1c2833;
+  --font-sans: "Noto Naskh Arabic", sans-serif;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-size: 18px;
+    background-color: #fafafa;
+    color: var(--color-text);
+  }
+  
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    min-height: 56px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.25rem;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary/90 focus:ring-primary;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-white hover:bg-secondary/90 focus:ring-secondary;
+  }
+  
+  .btn-danger {
+    @apply bg-danger text-white hover:bg-danger/90 focus:ring-danger;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-primary text-primary hover:bg-primary/10 focus:ring-primary;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border-2 border-gray-300 bg-white px-4 py-3 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-gray-100;
+    min-height: 56px;
+    font-size: 18px !important;
+  }
+
+  .label-text {
+    @apply mb-2 block text-xl font-bold text-gray-800;
+  }
+}
